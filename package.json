@@ -1,0 +1,39 @@
+{
+  "name": "hive",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm -r dev",
+    "prod": "pnpm -r prod",
+    "build:dev": "pnpm -r build:dev",
+    "start": "bun ./backend/src/app/entrypoint.ts",
+    "lint": "pnpm -r lint",
+    "format": "pnpm -r format",
+    "lint:css": "pnpm --filter hive-frontend lint:css",
+    "db:generate": "pnpm --filter hive-backend db:generate",
+    "db:push": "pnpm --filter hive-backend db:push",
+    "db:studio": "pnpm --filter hive-backend db:studio",
+    "test:unit": "pnpm --filter hive-backend test:unit",
+    "test:it": "pnpm --filter hive-backend test:it",
+    "test:backend": "cd backend && pnpm run test",
+    "test:frontend": "cd frontend && pnpm run test",
+    "test": "pnpm test:backend && pnpm test:frontend",
+    "prepare": "simple-git-hooks"
+  },
+  "devDependencies": {
+    "lint-staged": "^16.4.0",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
+    "simple-git-hooks": "^2.11.1"
+  },
+  "simple-git-hooks": {
+    "prepare-commit-msg": "bun ./scripts/prepare-commit-msg.ts $1",
+    "pre-commit": "pnpm lint-staged"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,json}": [
+      "oxlint",
+      "oxfmt"
+    ]
+  }
+}

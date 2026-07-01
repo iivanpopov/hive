@@ -1,0 +1,5 @@
+export const MIN_USERNAME_LENGTH = 5
+export const MIN_PASSWORD_LENGTH = 6
+export const COMMUNITY_NAME_MIN_LENGTH = 3
+export const COMMUNITY_NAME_MAX_LENGTH = 20
+export const PROFILE_NAME_MAX_LENGTH = 50
